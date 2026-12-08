@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0ea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Juegos Dulces para Adri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff8f4;
+      --bg-2: #fdeee7;
+      --cream: #fffaf6;
+      --pink: #f2a7b8;
+      --pink-dark: #d46f8d;
+      --peach: #f7c9a8;
+      --choco: #5e3524;
+      --choco-soft: #7f5545;
+      --card-back: #fff3ec;
+      --match: #bfe6c8;
+      --shadow: 0 10px 28px rgba(94, 53, 36, 0.12);
+      --shadow-soft: 0 4px 12px rgba(94, 53, 36, 0.10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Nunito", "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--choco);
+      background:
+        radial-gradient(circle at 10% 10%, #ffe7ef 0 18%, transparent 19%),
+        radial-gradient(circle at 88% 18%, #fff0d6 0 14%, transparent 15%),
+        radial-gradient(circle at 20% 85%, #ffe6d8 0 16%, transparent 17%),
+        radial-gradient(circle at 78% 78%, #ffeef5 0 10%, transparent 11%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px 12px calc(24px + env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .app {
+      width: min(980px, 100%);
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.92);
+      color: var(--pink-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 10px;
+      border: 2px solid #fbe1e7;
+    }
+
+    h1, h2, h3, .btn, .stat, .menu-card h3, .pill, .done-badge {
+      font-family: "Fredoka", "Nunito", "Trebuchet MS", sans-serif;
+    }
+
+    h1 {
+      margin: 6px 0 8px;
+      font-size: clamp(2rem, 5.6vw, 3.5rem);
+      line-height: 1.05;
+      color: var(--choco);
+      text-wrap: balance;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      margin: 4px 0 8px;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      line-height: 1.15;
+      color: var(--choco);
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      margin: 0 auto 18px;
+      max-width: 700px;
+      font-size: clamp(1rem, 2.5vw, 1.12rem);
+      color: var(--choco-soft);
+      line-height: 1.55;
+    }
+
+    .panel {
+      background: rgba(255, 250, 246, 0.9);
+      backdrop-filter: blur(4px);
+      border: 2px solid #f7e4da;
+      border-radius: 28px;
+      padding: 18px 16px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      background: linear-gradient(180deg, #f4b2c2 0%, #ea8fa8 100%);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 12px 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #d97a93, 0 10px 18px rgba(217, 122, 147, 0.28);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.08);
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      min-height: 48px;
+    }
+    .btn:hover { filter: brightness(1.03); }
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #d97a93, 0 4px 10px rgba(217, 122, 147, 0.22);
+    }
+    .btn:focus-visible,
+    .card:focus-visible,
+    .menu-card:focus-visible {
+      outline: 3px solid #f59ab3;
+      outline-offset: 3px;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--choco-soft);
+      box-shadow: 0 4px 0 #ecdcd4, 0 8px 14px rgba(107,63,42,0.08);
+      border: 2px solid #f0ddd5;
+      text-shadow: none;
+    }
+    .btn-secondary:active {
+      box-shadow: 0 2px 0 #ecdcd4, 0 4px 8px rgba(107,63,42,0.08);
+    }
+    .btn-small {
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      min-height: 44px;
+    }
+
+    /* MENU */
+    .menu-hero {
+      background: linear-gradient(135deg, #fffaf7 0%, #fff1ef 45%, #fff8e8 100%);
+      border: 2px solid #f4dfd7;
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .menu-hero-copy { padding: 2px 0; }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d07a90;
+    }
+    .menu-hero h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+    .menu-hero-text {
+      margin: 0 auto;
+      color: var(--choco-soft);
+      font-size: 1rem;
+      line-height: 1.55;
+      max-width: 520px;
+    }
+    .menu-hero-art {
+      flex: 0 1 240px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-width: 160px;
+    }
+    .hero-cake {
+      width: min(240px, 100%);
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 10px 14px rgba(94,53,36,0.18));
+      transform-origin: bottom center;
+      animation: cakeFloat 3.2s ease-in-out infinite;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .menu-card {
+      appearance: none;
+      border: 2px solid #f2ddd3;
+      background: linear-gradient(180deg, #fffaf8 0%, #fff4ef 100%);
+      border-radius: 26px;
+      padding: 20px 18px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(94,53,36,0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      font: inherit;
+      color: inherit;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 10px;
+      touch-action: manipulation;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -30px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, #ffe7ee 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(94,53,36,0.14);
+      border-color: #efc7d2;
+    }
+    .menu-card:active { transform: translateY(0); }
+    .menu-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .menu-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: #fff;
+      border: 2px solid #f6e0d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      line-height: 1;
+      box-shadow: 0 4px 8px rgba(94,53,36,0.06);
+      flex-shrink: 0;
+    }
+    .menu-preview {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: rgba(255,255,255,0.75);
+      border: 2px solid #f6e3db;
+      border-radius: 16px;
+    }
+    .menu-preview img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+      filter: drop-shadow(0 2px 2px rgba(94,53,36,0.12));
+    }
+    .menu-card h3 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--choco);
+      line-height: 1.15;
+    }
+    .menu-card p {
+      margin: 0;
+      color: var(--choco-soft);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      max-width: 320px;
+    }
+    .pill {
+      display: inline-block;
+      margin-top: auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 2px solid #f5dfe5;
+      color: var(--pink-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .done-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #ecf8ef;
+      color: #5f9a72;
+      border: 2px solid #cfe8d6;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: none;
+      z-index: 2;
+    }
+    .menu-card.completed .done-badge { display: inline-block; }
+    .menu-card.completed { border-color: #cfe5d5; background: linear-gradient(180deg, #fbfffc 0%, #f5fbf7 100%); }
+
+    .progress-wrap {
+      margin: 14px auto 0;
+      max-width: 420px;
+      background: #fff;
+      border: 2px solid #f3e1d9;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .progress-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--choco-soft);
+      margin-bottom: 8px;
+    }
+    .progress-bar {
+      height: 12px;
+      background: #f8ece7;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #f0ddd5;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f2a7b8, #f7c28f);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .menu-footer {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hint-text {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #9a7468;
+    }
+
+    /* SCREENS */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .game-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .game-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .game-title {
+      margin: 0;
+      font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+      color: var(--choco);
+      text-align: left;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stat {
+      background: #fff;
+      border: 2px solid #f6dfd6;
+      color: var(--choco);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-width: 130px;
+      box-shadow: 0 2px 6px rgba(107,63,42,0.05);
+    }
+    .stat span {
+      color: var(--pink-dark);
+      font-size: 1.05rem;
+    }
+
+    /* MEMORY */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+      perspective: 1000px;
+    }
+    .card {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      aspect-ratio: 4 / 5;
+      min-height: 110px;
+      position: relative;
+      border-radius: 16px;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .card:disabled { cursor: default; }
+    .card-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.48s cubic-bezier(0.4, 0.1, 0.2, 1);
+    }
+    .card.flipped .card-inner,
+    .card.matched .card-inner { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      border: 3px solid #f0d8cf;
+      box-shadow: 0 4px 10px rgba(107, 63, 42, 0.10);
+    }
+    .card-front {
+      background:
+        radial-gradient(circle at 25% 25%, #fff8f6 0 14%, transparent 15%),
+        radial-gradient(circle at 75% 30%, #ffeef2 0 10%, transparent 11%),
+        radial-gradient(circle at 30% 75%, #fff1df 0 12%, transparent 13%),
+        radial-gradient(circle at 78% 72%, #ffe9ee 0 14%, transparent 15%),
+        linear-gradient(180deg, #fff7f3 0%, #fbeae3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--pink-dark);
+      user-select: none;
+    }
+    .card-front .icon {
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      line-height: 1;
+      filter: drop-shadow(0 2px 2px rgba(107,63,42,0.1));
+    }
+    .card-front .mini {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d8a0ae;
+    }
+    .card:hover:not(:disabled):not(.flipped):not(.matched) .card-front {
+      background:
+        radial-gradient(circle at 30% 25%, #fff9f7 0 18%, transparent 19%),
+        radial-gradient(circle at 75% 70%, #ffeef2 0 22%, transparent 23%),
+        linear-gradient(180deg, #fffaf8 0%, #fdeee8 100%);
+      border-color: #efcfc6;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+      background: #fffaf7;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border-radius: 8px;
+    }
+    .card.matched .card-face {
+      border-color: #a9d9b8;
+      box-shadow: 0 0 0 2px #d6f0de, 0 6px 16px rgba(120, 170, 130, 0.25);
+    }
+    .card.matched .card-back {
+      background: linear-gradient(180deg, #fbfffc 0%, #f0faf3 100%);
+    }
+    .card.matched .card-inner {
+      animation: matchPop 0.35s ease;
+    }
+    @keyframes matchPop {
+      0% { transform: rotateY(180deg) scale(1); }
+      45% { transform: rotateY(180deg) scale(1.05); }
+      100% { transform: rotateY(180deg) scale(1); }
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.92rem;
+      color: #9a7468;
+    }
+
+    /* CATCH GAME */
+    .catch-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .catch-hud {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .catch-area {
+      position: relative;
+      width: min(760px, 100%);
+      height: min(58vh, 520px);
+      min-height: 360px;
+      margin: 0 auto;
+      background:
+        linear-gradient(180deg, #fff9fb 0%, #fff1ea 55%, #ffece2 100%);
+      border: 3px solid #f1d8cf;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 2px #fffaf7;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .catch-area.dragging { cursor: grabbing; }
+    .catch-ground {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 72px;
+      background: linear-gradient(180deg, #ffe8da 0%, #f7d8c8 100%);
+      border-top: 2px solid #efcfbf;
+    }
+    .catch-ground::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 10px;
+      height: 10px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.45) 0 18px, transparent 18px 36px);
+      opacity: 0.7;
+    }
+    .plate {
+      position: absolute;
+      bottom: 12px;
+      width: 112px;
+      height: 54px;
+      transform: translateX(-50%);
+      left: 50%;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .plate-bowl {
+      position: absolute;
+      left: 8px; right: 8px; bottom: 0;
+      height: 34px;
+      background: linear-gradient(180deg, #fff 0%, #f3e7e1 100%);
+      border: 3px solid #d8b8aa;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 6px 10px rgba(107,63,42,0.12);
+    }
+    .plate-bowl::before {
+      content: "";
+      position: absolute;
+      left: 10px; right: 10px; top: 5px;
+      height: 5px;
+      background: #f7efea;
+      border-radius: 999px;
+    }
+    .plate-rim {
+      position: absolute;
+      left: 0; right: 0; bottom: 24px;
+      height: 16px;
+      background: linear-gradient(180deg, #fffaf8 0%, #efdcd4 100%);
+      border: 3px solid #d8b8aa;
+      border-radius: 999px;
+    }
+    .falling-slice {
+      position: absolute;
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      pointer-events: none;
+      z-index: 3;
+      filter: drop-shadow(0 6px 8px rgba(107,63,42,0.22));
+      will-change: transform, top, left;
+    }
+    .catch-pop {
+      position: absolute;
+      font-weight: 800;
+      color: #d96f93;
+      font-size: 1.1rem;
+      pointer-events: none;
+      z-index: 8;
+      animation: popUp 0.8s ease-out forwards;
+      text-shadow: 0 2px 4px rgba(255,255,255,0.8);
+    }
+    @keyframes popUp {
+      0% { transform: translate(-50%, 0) scale(0.9); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(-50%, -42px) scale(1.1); opacity: 0; }
+    }
+
+    .catch-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .collection {
+      margin: 4px auto 0;
+      max-width: 760px;
+      background: #fff;
+      border: 2px solid #f3e1d9;
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .collection-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--choco-soft);
+      margin-bottom: 8px;
+    }
+    .collection-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-height: 44px;
+    }
+    .collection-item {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid #f0ddd5;
+      background: #fff9f7;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.35;
+      filter: grayscale(0.6);
+      transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+    }
+    .collection-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      display: block;
+    }
+    .collection-item.got {
+      opacity: 1;
+      filter: none;
+      border-color: #e8c8d2;
+      background: #fff;
+      transform: scale(1.04);
+    }
+    .catch-message {
+      min-height: 1.4em;
+      font-size: 0.95rem;
+      color: var(--choco-soft);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .catch-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255,250,248,0.18) 0%, rgba(255,244,238,0.48) 100%);
+      z-index: 6;
+      padding: 20px;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .catch-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .catch-overlay-card {
+      background: rgba(255,255,255,0.92);
+      border: 2px solid #f2ddd5;
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 24px rgba(94,53,36,0.12);
+      text-align: center;
+      max-width: 320px;
+    }
+    .catch-overlay-icon { font-size: 2rem; margin-bottom: 6px; }
+    .catch-overlay-title {
+      margin: 0;
+      font-family: "Fredoka", "Nunito", sans-serif;
+      font-size: 1.35rem;
+      color: var(--choco);
+    }
+    .catch-overlay-text {
+      margin: 6px 0 0;
+      color: var(--choco-soft);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* WIN OVERLAY */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 40, 28, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      padding-top: max(18px, env(safe-area-inset-top));
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 50;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .overlay.show { display: flex; }
+
+    .win-card {
+      width: min(720px, 100%);
+      background: linear-gradient(180deg, #fffaf7 0%, #fff3ee 100%);
+      border: 3px solid #f2d8ce;
+      border-radius: 30px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 20px 60px rgba(60, 30, 20, 0.25);
+      text-align: center;
+      position: relative;
+      animation: popIn 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+      margin: auto;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .win-badge {
+      display: inline-block;
+      background: #fff;
+      color: #d97a93;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #f7dde4;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .win-title {
+      margin: 6px 0 14px;
+      font-size: clamp(1.7rem, 5.5vw, 3rem);
+      line-height: 1.15;
+      color: #c85f7d;
+      text-wrap: balance;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.8);
+    }
+    .cake-frame {
+      background: radial-gradient(ellipse at center, #fff 0%, #fff6f2 60%, #fdeee8 100%);
+      border: 2px solid #f3ddd4;
+      border-radius: 22px;
+      padding: 10px;
+      margin: 0 auto 16px;
+      max-width: 520px;
+      box-shadow: inset 0 0 0 2px #fffaf8;
+    }
+    .cake-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 48vh;
+      object-fit: contain;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border-radius: 10px;
+      animation: cakeFloat 3s ease-in-out infinite;
+    }
+    @keyframes cakeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .win-sub {
+      margin: 0 0 18px;
+      color: var(--choco-soft);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .win-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Confetti */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 60;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -24px;
+      opacity: 0.95;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg) scale(1); opacity: 0; }
+      8% { opacity: 1; }
+      100% { transform: translateY(110vh) translateX(var(--drift)) rotate(var(--spin)) scale(0.9); opacity: 0.85; }
+    }
+
+    @media (max-width: 800px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card { min-height: 170px; }
+      .menu-hero { flex-direction: column; text-align: center; padding: 16px 14px 6px; }
+      .menu-hero-copy { padding: 4px 0 0; }
+      .menu-hero-text { margin-left: auto; margin-right: auto; }
+      .menu-hero-art { flex-basis: auto; width: min(240px, 70%); }
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 12px 10px calc(20px + env(safe-area-inset-bottom)); }
+      .panel { padding: 14px 10px 16px; border-radius: 22px; }
+      .board { gap: 8px; max-width: 100%; }
+      .card { min-height: 96px; }
+      .card-face { border-radius: 12px; border-width: 2px; }
+      .card-inner { border-radius: 12px; }
+      .hud { justify-content: center; gap: 10px; }
+      .stats { width: 100%; justify-content: center; }
+      .stat { min-width: 0; flex: 1 1 120px; padding: 9px 10px; font-size: 0.88rem; text-align: center; }
+      #memoryRestartBtn { width: 100%; max-width: 280px; }
+      .catch-area { height: min(56vh, 480px); min-height: 320px; }
+      .plate { width: 100px; height: 50px; }
+      .falling-slice { width: 74px; height: 74px; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: clamp(1.8rem, 8.5vw, 2.5rem); }
+      .subtitle { font-size: 0.95rem; margin-bottom: 14px; padding: 0 4px; }
+      .panel { padding: 12px 8px 14px; }
+      .menu-hero { padding: 14px 12px 4px; margin-bottom: 14px; border-radius: 20px; }
+      .menu-hero-art { width: min(200px, 72%); }
+      .menu-hero-text { font-size: 0.94rem; }
+      .menu-card { min-height: 150px; padding: 16px 14px; }
+      .menu-card-top { align-items: flex-start; }
+      .menu-icon { width: 50px; height: 50px; font-size: 1.7rem; border-radius: 14px; }
+      .menu-preview img { width: 28px; height: 28px; }
+      .menu-card h3 { font-size: 1.28rem; }
+      .board { gap: 7px; }
+      .card { min-height: 88px; aspect-ratio: 3 / 4.2; }
+      .card-back { padding: 4px; }
+      .card-front .mini { display: none; }
+      .card-front .icon { font-size: 1.9rem; }
+      .footer-note { font-size: 0.86rem; margin-top: 12px; }
+      .overlay { align-items: flex-start; }
+      .win-card { margin-top: auto; margin-bottom: auto; }
+      .cake-frame img { max-height: 38vh; }
+      .win-actions .btn { width: 100%; max-width: 320px; }
+      .win-sub { font-size: 0.98rem; }
+      .catch-area { height: min(54dvh, 430px); min-height: 300px; border-radius: 18px; }
+      .falling-slice { width: 66px; height: 66px; }
+      .plate { width: 94px; }
+      .collection-item { width: 38px; height: 38px; }
+      .game-top { justify-content: center; }
+      .game-top-left { justify-content: center; }
+      .game-title { text-align: center; width: 100%; }
+    }
+
+    @media (max-width: 390px) {
+      body { padding: 10px 6px calc(16px + env(safe-area-inset-bottom)); }
+      .badge { font-size: 0.8rem; padding: 7px 12px; }
+      .panel { padding: 10px 6px 12px; border-radius: 18px; }
+      .board { gap: 5px; }
+      .card { min-height: 78px; aspect-ratio: 3 / 4.3; border-radius: 10px; }
+      .card-face, .card-inner { border-radius: 10px; }
+      .card-back { padding: 3px; }
+      .stat { font-size: 0.82rem; padding: 8px 6px; }
+      .stat span { font-size: 0.98rem; }
+      .win-card { padding: 20px 12px 18px; border-radius: 24px; }
+      .win-title { font-size: clamp(1.45rem, 7vw, 2rem); }
+      .cake-frame { padding: 8px; }
+      .catch-area { min-height: 290px; }
+      .falling-slice { width: 60px; height: 60px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="badge">🧁 Un juego para la mejor repostera</div>
+    <h1>Juegos Dulces para Adri</h1>
+    <p class="subtitle">Elige un minijuego, diviértete con las rebanadas y desbloquea la sorpresa final.</p>
+
+    <div class="panel">
+      <!-- MENU -->
+      <section id="menuScreen" class="screen active" aria-label="Menú de minijuegos">
+        <div class="menu-hero">
+          <div class="menu-hero-copy">
+            <p class="eyebrow">Pastelería de cumpleaños</p>
+            <h2>Elige un minijuego</h2>
+            <p class="menu-hero-text">Dos juegos dulces, un pastel muy especial y una sorpresa para Adri.</p>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <button class="menu-card" id="openMemoryBtn" type="button">
+            <span class="done-badge" id="memoryDoneBadge">✓ Completado</span>
+            <div class="menu-card-top">
+              <div class="menu-icon">🧠</div>
+              <div class="menu-preview" aria-hidden="true">
+                <img src="pikura-cake-2.png" alt="">
+                <img src="pikura-cake-5.png" alt="">
+                <img src="pikura-cake-7.png" alt="">
+              </div>
+            </div>
+            <h3>Memoria de rebanadas</h3>
+            <p>Encuentra las parejas de rebanadas iguales. Tranquilo y bonito.</p>
+            <span class="pill">Modo tranquilo</span>
+          </button>
+
+          <button class="menu-card" id="openCatchBtn" type="button">
+            <span class="done-badge" id="catchDoneBadge">✓ Completado</span>
+            <div class="menu-card-top">
+              <div class="menu-icon">🥣</div>
+              <div class="menu-preview" aria-hidden="true">
+                <img src="pikura-cake-3.png" alt="">
+                <img src="pikura-cake-6.png" alt="">
+                <img src="pikura-cake-9.png" alt="">
+              </div>
+            </div>
+            <h3>Atrapa las rebanadas</h3>
+            <p>Mueve el plato y atrapa las rebanadas que caen. Rápido y divertido.</p>
+            <span class="pill">Modo arcade</span>
+          </button>
+        </div>
+
+        <div class="progress-wrap" aria-label="Progreso general">
+          <div class="progress-label">Progreso: <span id="gamesDoneCount">0</span> / 2 minijuegos completados</div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <div class="menu-footer">
+          <button class="btn btn-secondary" id="openSurpriseBtn" type="button">Ver sorpresa 🎁</button>
+        </div>
+        <p class="hint-text">Completa los dos minijuegos para desbloquear la sorpresa especial.</p>
+      </section>
+
+      <!-- MEMORY GAME -->
+      <section id="memoryScreen" class="screen" aria-label="Minijuego memoria">
+        <div class="game-top">
+          <div class="game-top-left">
+            <button class="btn btn-secondary btn-small" id="memoryBackBtn" type="button">← Menú</button>
+            <h2 class="game-title">Memoria de rebanadas</h2>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div class="stats">
+            <div class="stat">Parejas: <span id="pairsFound">0</span> / <span id="pairsTotal">8</span></div>
+            <div class="stat">Movimientos: <span id="moves">0</span></div>
+          </div>
+          <button class="btn" id="memoryRestartBtn" type="button" aria-label="Reiniciar memoria">Reiniciar</button>
+        </div>
+
+        <div class="board" id="board" aria-label="Tablero de memoria" role="grid"></div>
+        <p class="footer-note">Toca dos cartas para descubrir si son la misma rebanada.</p>
+      </section>
+
+      <!-- CATCH GAME -->
+      <section id="catchScreen" class="screen" aria-label="Minijuego atrapa las rebanadas">
+        <div class="game-top">
+          <div class="game-top-left">
+            <button class="btn btn-secondary btn-small" id="catchBackBtn" type="button">← Menú</button>
+            <h2 class="game-title">Atrapa las rebanadas</h2>
+          </div>
+        </div>
+
+        <div class="catch-layout">
+          <div class="catch-hud">
+            <div class="stat">Atrapadas: <span id="catchScore">0</span> / <span id="catchTarget">10</span></div>
+            <div class="stat">Perdidas: <span id="catchMissed">0</span></div>
+            <button class="btn" id="catchStartBtn" type="button">Empezar</button>
+          </div>
+
+          <div class="catch-area" id="catchArea" aria-label="Área de juego para atrapar rebanadas">
+            <div class="catch-ground"></div>
+            <div class="plate" id="plate" aria-hidden="true">
+              <div class="plate-rim"></div>
+              <div class="plate-bowl"></div>
+            </div>
+            <div class="catch-overlay" id="catchOverlay">
+              <div class="catch-overlay-card">
+                <div class="catch-overlay-icon">🍰</div>
+                <p class="catch-overlay-title">Toca para empezar</p>
+                <p class="catch-overlay-text">Mueve el plato y atrapa 10 rebanadas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="catch-message" id="catchMessage">Mueve el plato con el dedo o el mouse para atrapar las rebanadas.</div>
+
+          <div class="collection">
+            <div class="collection-title">Tu colección</div>
+            <div class="collection-row" id="collectionRow"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- WIN / FINAL OVERLAY -->
+  <div class="overlay" id="winOverlay" aria-hidden="true">
+    <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-badge" id="winBadge">🎂 ¡Sorpresa!</div>
+      <h2 class="win-title" id="winTitle">Feliz Cumpleaños!! Te AMO Adri</h2>
+      <div class="cake-frame">
+        <img id="completeCakeImg" src="pikura-cake-completo.png" alt="Pastel completo de cumpleaños">
+      </div>
+      <p class="win-sub" id="winSub">Este pastel es para ti, con todo mi amor.</p>
+      <div class="win-actions">
+        <button class="btn" id="playAgainBtn" type="button">Jugar de nuevo</button>
+        <button class="btn btn-secondary" id="backToMenuBtn" type="button">Volver al menú</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN
+    // =========================================================
+    const SLICE_IMAGES = [
+      "pikura-cake-2.png",
+      "pikura-cake-3.png",
+      "pikura-cake-4.png",
+      "pikura-cake-5.png",
+      "pikura-cake-6.png",
+      "pikura-cake-7.png",
+      "pikura-cake-8.png",
+      "pikura-cake-9.png"
+    ];
+    // Para el juego de atrapar usamos todas las rebanadas disponibles
+    const CATCH_IMAGES = [
+      "pikura-cake-2.png",
+      "pikura-cake-3.png",
+      "pikura-cake-4.png",
+      "pikura-cake-5.png",
+      "pikura-cake-6.png",
+      "pikura-cake-7.png",
+      "pikura-cake-8.png",
+      "pikura-cake-9.png",
+      "pikura-cake-10.png",
+      "pikura-cake-11.png",
+      "pikura-cake.png"
+    ];
+    const COMPLETE_IMAGE = "pikura-cake-completo.png";
+    const CATCH_TARGET = 10;
+
+    // =========================================================
+    // UTILIDADES
+    // =========================================================
+    function shuffle(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // =========================================================
+    // ESTADO GLOBAL / NAVEGACIÓN
+    // =========================================================
+    const menuScreen = document.getElementById("menuScreen");
+    const memoryScreen = document.getElementById("memoryScreen");
+    const catchScreen = document.getElementById("catchScreen");
+    const openMemoryBtn = document.getElementById("openMemoryBtn");
+    const openCatchBtn = document.getElementById("openCatchBtn");
+    const memoryBackBtn = document.getElementById("memoryBackBtn");
+    const catchBackBtn = document.getElementById("catchBackBtn");
+    const openSurpriseBtn = document.getElementById("openSurpriseBtn");
+    const memoryDoneBadge = document.getElementById("memoryDoneBadge");
+    const catchDoneBadge = document.getElementById("catchDoneBadge");
+    const gamesDoneCountEl = document.getElementById("gamesDoneCount");
+    const progressFill = document.getElementById("progressFill");
+
+    const winOverlay = document.getElementById("winOverlay");
+    const winBadge = document.getElementById("winBadge");
+    const winTitle = document.getElementById("winTitle");
+    const winSub = document.getElementById("winSub");
+    const playAgainBtn = document.getElementById("playAgainBtn");
+    const backToMenuBtn = document.getElementById("backToMenuBtn");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const completeCakeImg = document.getElementById("completeCakeImg");
+
+    let currentScreen = "menu";
+    let memoryCompleted = false;
+    let catchCompleted = false;
+    let lastPlayedGame = null;
+    let confettiTimer = null;
+
+    completeCakeImg.src = COMPLETE_IMAGE;
+
+    function showScreen(name) {
+      currentScreen = name;
+      [menuScreen, memoryScreen, catchScreen].forEach(s => s.classList.remove("active"));
+      if (name === "menu") menuScreen.classList.add("active");
+      if (name === "memory") memoryScreen.classList.add("active");
+      if (name === "catch") catchScreen.classList.add("active");
+      if (name !== "catch") stopCatchGame();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress() {
+      const done = (memoryCompleted ? 1 : 0) + (catchCompleted ? 1 : 0);
+      gamesDoneCountEl.textContent = String(done);
+      progressFill.style.width = (done / 2 * 100) + "%";
+      document.getElementById("memoryDoneBadge").style.display = memoryCompleted ? "inline-block" : "none";
+      document.getElementById("catchDoneBadge").style.display = catchCompleted ? "inline-block" : "none";
+      openMemoryBtn.classList.toggle("completed", memoryCompleted);
+      openCatchBtn.classList.toggle("completed", catchCompleted);
+
+      const allDone = memoryCompleted && catchCompleted;
+      openSurpriseBtn.textContent = allDone ? "Ver sorpresa final 🎁" : "Ver sorpresa 🎁";
+      openSurpriseBtn.classList.toggle("btn-secondary", !allDone);
+    }
+
+    function showWin({ badge, sub, mode }) {
+      winBadge.textContent = badge;
+      winSub.textContent = sub;
+      winOverlay.classList.add("show");
+      winOverlay.setAttribute("aria-hidden", "false");
+      launchConfetti();
+      lastPlayedGame = mode || lastPlayedGame;
+
+      // Si completó ambos, mostrar texto especial
+      if (memoryCompleted && catchCompleted) {
+        winBadge.textContent = "🎂 ¡Sorpresa final!";
+        winSub.textContent = "Completaste los dos minijuegos. Este pastel es para ti, con todo mi amor.";
+      }
+
+      playAgainBtn.textContent = mode === "final" ? "Jugar otra vez" : "Jugar de nuevo";
+      playAgainBtn.focus({ preventScroll: true });
+    }
+
+    function hideWin() {
+      winOverlay.classList.remove("show");
+      winOverlay.setAttribute("aria-hidden", "true");
+      stopConfetti();
+    }
+
+    openMemoryBtn.addEventListener("click", () => { showScreen("memory"); resetMemoryGame(); });
+    openCatchBtn.addEventListener("click", () => { showScreen("catch"); resetCatchGame(); });
+    memoryBackBtn.addEventListener("click", () => { showScreen("menu"); });
+    catchBackBtn.addEventListener("click", () => { showScreen("menu"); });
+
+    openSurpriseBtn.addEventListener("click", () => {
+      if (memoryCompleted && catchCompleted) {
+        lastPlayedGame = "final";
+        showWin({ badge: "🎂 ¡Sorpresa final!", sub: "Completaste los dos minijuegos. Este pastel es para ti, con todo mi amor.", mode: "final" });
+      } else {
+        const faltan = [];
+        if (!memoryCompleted) faltan.push("Memoria de rebanadas");
+        if (!catchCompleted) faltan.push("Atrapa las rebanadas");
+        alert("Te falta completar: " + faltan.join(" y ") + ". ¡Tú puedes! 💗");
+      }
+    });
+
+    backToMenuBtn.addEventListener("click", () => {
+      hideWin();
+      showScreen("menu");
+    });
+
+    playAgainBtn.addEventListener("click", () => {
+      hideWin();
+      if (lastPlayedGame === "memory") {
+        showScreen("memory");
+        resetMemoryGame();
+      } else if (lastPlayedGame === "catch") {
+        showScreen("catch");
+        resetCatchGame();
+      } else {
+        showScreen("menu");
+      }
+    });
+
+    winOverlay.addEventListener("click", (e) => {
+      if (e.target === winOverlay) hideWin();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && winOverlay.classList.contains("show")) hideWin();
+    });
+
+    // =========================================================
+    // MEMORIA
+    // =========================================================
+    const boardEl = document.getElementById("board");
+    const pairsFoundEl = document.getElementById("pairsFound");
+    const pairsTotalEl = document.getElementById("pairsTotal");
+    const movesEl = document.getElementById("moves");
+    const memoryRestartBtn = document.getElementById("memoryRestartBtn");
+
+    let deck = [];
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let pairsFound = 0;
+    let moves = 0;
+
+    pairsTotalEl.textContent = String(SLICE_IMAGES.length);
+
+    function buildDeck() {
+      const pairs = SLICE_IMAGES.map((src, index) => ({
+        pairId: index,
+        src: src,
+        name: "Rebanada " + (index + 1)
+      }));
+      return shuffle([...pairs, ...pairs].map((card, idx) => ({
+        ...card,
+        uid: idx + "-" + card.pairId + "-" + Math.random().toString(16).slice(2)
+      })));
+    }
+
+    function createCardElement(card, index) {
+      const btn = document.createElement("button");
+      btn.className = "card";
+      btn.type = "button";
+      btn.dataset.pairId = String(card.pairId);
+      btn.dataset.index = String(index);
+      btn.setAttribute("aria-label", "Carta " + (index + 1) + ", boca abajo");
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = [
+        '<div class="card-inner">',
+        '  <div class="card-face card-front">',
+        '    <div class="icon" aria-hidden="true">🍰</div>',
+        '    <div class="mini">Dulce</div>',
+        '  </div>',
+        '  <div class="card-face card-back">',
+        '    <img src="' + escapeHtml(card.src) + '" alt="' + escapeHtml(card.name) + '" loading="lazy" draggable="false">',
+        '  </div>',
+        '</div>'
+      ].join("");
+      btn.addEventListener("click", onCardClick);
+      return btn;
+    }
+
+    function renderBoard() {
+      boardEl.innerHTML = "";
+      deck.forEach((card, index) => boardEl.appendChild(createCardElement(card, index)));
+    }
+
+    function onCardClick(e) {
+      const card = e.currentTarget;
+      if (lockBoard) return;
+      if (card === firstCard) return;
+      if (card.classList.contains("matched")) return;
+      if (card.classList.contains("flipped")) return;
+
+      flipCard(card);
+      if (!firstCard) { firstCard = card; return; }
+      secondCard = card;
+      moves += 1;
+      movesEl.textContent = String(moves);
+      checkForMatch();
+    }
+
+    function flipCard(card) {
+      card.classList.add("flipped");
+      card.setAttribute("aria-pressed", "true");
+      card.setAttribute("aria-label", "Carta volteada");
+    }
+    function unflipCard(card) {
+      card.classList.remove("flipped");
+      card.setAttribute("aria-pressed", "false");
+      const idx = Number(card.dataset.index) + 1;
+      card.setAttribute("aria-label", "Carta " + idx + ", boca abajo");
+    }
+
+    function checkForMatch() {
+      const isMatch = firstCard.dataset.pairId === secondCard.dataset.pairId;
+      if (isMatch) handleMatch();
+      else handleMismatch();
+    }
+
+    function handleMatch() {
+      firstCard.classList.add("matched");
+      secondCard.classList.add("matched");
+      firstCard.disabled = true;
+      secondCard.disabled = true;
+      firstCard.setAttribute("aria-label", "Pareja encontrada");
+      secondCard.setAttribute("aria-label", "Pareja encontrada");
+      pairsFound += 1;
+      pairsFoundEl.textContent = String(pairsFound);
+      resetTurn();
+
+      if (pairsFound === SLICE_IMAGES.length) {
+        memoryCompleted = true;
+        updateProgress();
+        setTimeout(() => {
+          lastPlayedGame = "memory";
+          showWin({
+            badge: "🧠 ¡Memoria completada!",
+            sub: "Encontraste todas las parejas. Este pastel es para ti, con todo mi amor.",
+            mode: "memory"
+          });
+        }, 650);
+      }
+    }
+
+    function handleMismatch() {
+      lockBoard = true;
+      setTimeout(() => {
+        unflipCard(firstCard);
+        unflipCard(secondCard);
+        resetTurn();
+      }, 850);
+    }
+
+    function resetTurn() {
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+    }
+
+    function resetMemoryGame() {
+      deck = buildDeck();
+      firstCard = null;
+      secondCard = null;
+      lockBoard = false;
+      pairsFound = 0;
+      moves = 0;
+      pairsFoundEl.textContent = "0";
+      movesEl.textContent = "0";
+      renderBoard();
+    }
+
+    memoryRestartBtn.addEventListener("click", resetMemoryGame);
+
+    // =========================================================
+    // ATRAPA LAS REBANADAS
+    // =========================================================
+    const catchArea = document.getElementById("catchArea");
+    const plate = document.getElementById("plate");
+    const catchScoreEl = document.getElementById("catchScore");
+    const catchTargetEl = document.getElementById("catchTarget");
+    const catchMissedEl = document.getElementById("catchMissed");
+    const catchStartBtn = document.getElementById("catchStartBtn");
+    const catchMessage = document.getElementById("catchMessage");
+    const collectionRow = document.getElementById("collectionRow");
+    const catchOverlay = document.getElementById("catchOverlay");
+
+    catchTargetEl.textContent = String(CATCH_TARGET);
+
+    let catchRunning = false;
+    let catchScore = 0;
+    let catchMissed = 0;
+    let catchSpawnTimer = null;
+    let catchAnimId = null;
+    let fallingItems = [];
+    let plateX = 0;
+    let pointerActive = false;
+    let catchCollected = new Set();
+
+    function initCollection() {
+      collectionRow.innerHTML = "";
+      CATCH_IMAGES.slice(0, CATCH_TARGET).forEach((src, i) => {
+        const slot = document.createElement("div");
+        slot.className = "collection-item";
+        slot.id = "col-" + i;
+        slot.innerHTML = '<img src="' + escapeHtml(src) + '" alt="Rebanada ' + (i + 1) + '">';
+        collectionRow.appendChild(slot);
+      });
+    }
+
+    function setPlateX(x) {
+      const areaW = catchArea.clientWidth || 320;
+      const plateW = plate.offsetWidth || 100;
+      const minX = plateW / 2 + 6;
+      const maxX = areaW - plateW / 2 - 6;
+      plateX = Math.max(minX, Math.min(maxX, x));
+      plate.style.left = plateX + "px";
+    }
+
+    function resetCatchGame() {
+      stopCatchGame();
+      catchScore = 0;
+      catchMissed = 0;
+      catchCollected = new Set();
+      fallingItems = [];
+      catchScoreEl.textContent = "0";
+      catchMissedEl.textContent = "0";
+      catchMessage.textContent = "Mueve el plato con el dedo o el mouse para atrapar las rebanadas.";
+      catchStartBtn.textContent = "Empezar";
+      catchOverlay.classList.remove("hidden");
+      clearFallingDom();
+      initCollection();
+      setPlateX(catchArea.clientWidth / 2);
+    }
+
+    function clearFallingDom() {
+      catchArea.querySelectorAll(".falling-slice, .catch-pop").forEach(el => el.remove());
+    }
+
+    function startCatchGame() {
+      if (catchRunning) return;
+      // limpiar restos si reinicia
+      stopCatchLoopsOnly();
+      clearFallingDom();
+      fallingItems = [];
+      catchScore = 0;
+      catchMissed = 0;
+      catchCollected = new Set();
+      catchScoreEl.textContent = "0";
+      catchMissedEl.textContent = "0";
+      initCollection();
+      setPlateX(catchArea.clientWidth / 2);
+
+      catchRunning = true;
+      catchStartBtn.textContent = "Reiniciar";
+      catchMessage.textContent = "¡Atrapa 10 rebanadas para ganar!";
+      catchOverlay.classList.add("hidden");
+
+      spawnSlice(); // primera rápido
+      catchSpawnTimer = setInterval(spawnSlice, 850);
+      catchAnimId = requestAnimationFrame(catchLoop);
+    }
+
+    function stopCatchLoopsOnly() {
+      catchRunning = false;
+      if (catchSpawnTimer) { clearInterval(catchSpawnTimer); catchSpawnTimer = null; }
+      if (catchAnimId) { cancelAnimationFrame(catchAnimId); catchAnimId = null; }
+    }
+
+    function stopCatchGame() {
+      stopCatchLoopsOnly();
+    }
+
+    function spawnSlice() {
+      if (!catchRunning) return;
+      const areaW = catchArea.clientWidth;
+      const size = getSliceSize();
+      const x = Math.max(8, Math.random() * (areaW - size - 16));
+      const imgSrc = CATCH_IMAGES[Math.floor(Math.random() * CATCH_IMAGES.length)];
+      const speed = getFallSpeed() * (0.85 + Math.random() * 0.45);
+
+      const el = document.createElement("img");
+      el.className = "falling-slice";
+      el.src = imgSrc;
+      el.alt = "Rebanada cayendo";
+      el.draggable = false;
+      el.style.width = size + "px";
+      el.style.height = size + "px";
+      el.style.left = x + "px";
+      el.style.top = (-size) + "px";
+      catchArea.appendChild(el);
+
+      fallingItems.push({ el, x, y: -size, size, speed, imgSrc, caught: false });
+    }
+
+    function getSliceSize() {
+      const w = catchArea.clientWidth;
+      if (w < 360) return 58;
+      if (w < 480) return 66;
+      if (w < 700) return 74;
+      return 84;
+    }
+
+    function getFallSpeed() {
+      const h = catchArea.clientHeight;
+      // velocidad base proporcional para que se sienta igual en móvil/desktop
+      return Math.max(1.8, h * 0.0032);
+    }
+
+    function catchLoop() {
+      if (!catchRunning) return;
+      const areaH = catchArea.clientHeight;
+      const areaW = catchArea.clientWidth;
+      const plateW = plate.offsetWidth || 100;
+      const plateH = plate.offsetHeight || 50;
+      const plateTop = areaH - 12 - plateH;
+      const plateLeft = plateX - plateW / 2;
+      const plateRight = plateX + plateW / 2;
+
+      for (let i = fallingItems.length - 1; i >= 0; i--) {
+        const item = fallingItems[i];
+        item.y += item.speed;
+        item.el.style.top = item.y + "px";
+
+        const itemLeft = item.x;
+        const itemRight = item.x + item.size;
+        const itemBottom = item.y + item.size;
+        const itemCenterX = item.x + item.size / 2;
+
+        // Colisión con el plato (zona superior del plato)
+        const hitsPlate =
+          itemBottom >= plateTop + 8 &&
+          item.y <= plateTop + plateH &&
+          itemRight >= plateLeft + 10 &&
+          itemLeft <= plateRight - 10 &&
+          itemCenterX >= plateLeft &&
+          itemCenterX <= plateRight;
+
+        if (hitsPlate && !item.caught) {
+          item.caught = true;
+          item.el.remove();
+          fallingItems.splice(i, 1);
+          onCatch(item);
+          continue;
+        }
+
+        // Se cayó
+        if (item.y > areaH + 20) {
+          item.el.remove();
+          fallingItems.splice(i, 1);
+          catchMissed += 1;
+          catchMissedEl.textContent = String(catchMissed);
+        }
+      }
+
+      catchAnimId = requestAnimationFrame(catchLoop);
+    }
+
+    function onCatch(item) {
+      catchScore += 1;
+      catchScoreEl.textContent = String(catchScore);
+
+      // Marcar colección (llenar slots en orden)
+      const slotIndex = Math.min(catchScore - 1, CATCH_TARGET - 1);
+      const slot = document.getElementById("col-" + slotIndex);
+      if (slot) {
+        slot.classList.add("got");
+        // Mostrar la imagen que realmente atrapó
+        const img = slot.querySelector("img");
+        if (img) img.src = item.imgSrc;
+      }
+
+      showCatchPop(item.x + item.size / 2, item.y);
+
+      if (catchScore >= CATCH_TARGET) {
+        winCatchGame();
+      } else {
+        const restantes = CATCH_TARGET - catchScore;
+        catchMessage.textContent = "¡Rico! Te faltan " + restantes + " rebanada" + (restantes === 1 ? "" : "s") + ".";
+      }
+    }
+
+    function showCatchPop(x, y) {
+      const pop = document.createElement("div");
+      pop.className = "catch-pop";
+      pop.textContent = "+1 🍰";
+      pop.style.left = x + "px";
+      pop.style.top = Math.max(20, y) + "px";
+      catchArea.appendChild(pop);
+      setTimeout(() => pop.remove(), 850);
+    }
+
+    function winCatchGame() {
+      stopCatchGame();
+      catchMessage.textContent = "¡Las atrapaste todas! 🎉";
+      catchCompleted = true;
+      updateProgress();
+      setTimeout(() => {
+        lastPlayedGame = "catch";
+        showWin({
+          badge: "🍰 ¡Rebanadas atrapadas!",
+          sub: "Atrapaste todas las rebanadas. Este pastel es para ti, con todo mi amor.",
+          mode: "catch"
+        });
+      }, 500);
+    }
+
+    function pointerToAreaX(clientX) {
+      const rect = catchArea.getBoundingClientRect();
+      return clientX - rect.left;
+    }
+
+    catchArea.addEventListener("pointerdown", (e) => {
+      pointerActive = true;
+      catchArea.classList.add("dragging");
+      catchArea.setPointerCapture(e.pointerId);
+      setPlateX(pointerToAreaX(e.clientX));
+      if (!catchRunning && catchScore === 0 && currentScreen === "catch") {
+        // Inicio cómodo: al tocar por primera vez, arranca
+        startCatchGame();
+      }
+    });
+    catchArea.addEventListener("pointermove", (e) => {
+      if (!pointerActive) return;
+      setPlateX(pointerToAreaX(e.clientX));
+    });
+    function endPointer(e) {
+      pointerActive = false;
+      catchArea.classList.remove("dragging");
+      if (e && e.pointerId !== undefined) {
+        try { catchArea.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+    }
+    catchArea.addEventListener("pointerup", endPointer);
+    catchArea.addEventListener("pointercancel", endPointer);
+    catchArea.addEventListener("pointerleave", () => { pointerActive = false; catchArea.classList.remove("dragging"); });
+
+    // Soporte teclado básico
+    document.addEventListener("keydown", (e) => {
+      if (currentScreen !== "catch") return;
+      const step = 28;
+      if (e.key === "ArrowLeft") { e.preventDefault(); setPlateX(plateX - step); if (!catchRunning && catchScore === 0) startCatchGame(); }
+      if (e.key === "ArrowRight") { e.preventDefault(); setPlateX(plateX + step); if (!catchRunning && catchScore === 0) startCatchGame(); }
+    });
+
+    catchStartBtn.addEventListener("click", startCatchGame);
+    window.addEventListener("resize", () => {
+      if (currentScreen === "catch") setPlateX(plateX || catchArea.clientWidth / 2);
+    });
+
+    // =========================================================
+    // CONFETI
+    // =========================================================
+    function launchConfetti() {
+      stopConfetti();
+      const colors = ["#f2a7b8", "#f7c9a8", "#f9df9a", "#bfe6c8", "#f6bfd2", "#ffd6a5", "#ffffff"];
+      const shapes = ["circle", "square", "heart"];
+      const total = 90;
+      for (let i = 0; i < total; i++) spawnPiece(colors, shapes, i * 28);
+      let bursts = 0;
+      confettiTimer = setInterval(() => {
+        bursts++;
+        for (let i = 0; i < 18; i++) spawnPiece(colors, shapes, i * 35);
+        if (bursts >= 5) stopConfettiIntervalOnly();
+      }, 700);
+    }
+
+    function spawnPiece(colors, shapes, delay) {
+      const piece = document.createElement("div");
+      piece.className = "confetti-piece";
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const size = 8 + Math.random() * 10;
+      const left = Math.random() * 100;
+      const duration = 3200 + Math.random() * 2600;
+      const drift = (Math.random() * 160 - 80).toFixed(0) + "px";
+      const spin = (360 + Math.random() * 720).toFixed(0) + "deg";
+
+      piece.style.left = left + "vw";
+      piece.style.animationDuration = duration + "ms";
+      piece.style.animationDelay = delay + "ms";
+      piece.style.setProperty("--drift", drift);
+      piece.style.setProperty("--spin", spin);
+
+      if (shape === "heart") {
+        piece.style.width = size + "px";
+        piece.style.height = size + "px";
+        piece.style.background = color;
+        piece.style.transform = "rotate(45deg)";
+        piece.style.borderRadius = "2px";
+        piece.innerHTML = '<span style="position:absolute;width:100%;height:100%;background:' + color + ';border-radius:50%;left:-50%;top:0;"></span>' +
+                          '<span style="position:absolute;width:100%;height:100%;background:' + color + ';border-radius:50%;left:0;top:-50%;"></span>';
+      } else if (shape === "circle") {
+        piece.style.width = size + "px";
+        piece.style.height = size + "px";
+        piece.style.background = color;
+        piece.style.borderRadius = "50%";
+      } else {
+        piece.style.width = (size * 0.85) + "px";
+        piece.style.height = (size * 1.2) + "px";
+        piece.style.background = color;
+        piece.style.borderRadius = "3px";
+      }
+
+      confettiLayer.appendChild(piece);
+      setTimeout(() => { piece.remove(); }, duration + delay + 100);
+    }
+
+    function stopConfettiIntervalOnly() {
+      if (confettiTimer) { clearInterval(confettiTimer); confettiTimer = null; }
+    }
+    function stopConfetti() { stopConfettiIntervalOnly(); confettiLayer.innerHTML = ""; }
+
+    // =========================================================
+    // INICIALIZAR
+    // =========================================================
+    updateProgress();
+    resetMemoryGame();
+    resetCatchGame();
+    showScreen("menu");
+
+    // Vista previa rápida: index.html?preview=final
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("preview") === "final") {
+      memoryCompleted = true;
+      catchCompleted = true;
+      updateProgress();
+      lastPlayedGame = "final";
+      showWin({ badge: "🎂 ¡Sorpresa final!", sub: "Completaste los dos minijuegos. Este pastel es para ti, con todo mi amor.", mode: "final" });
+    }
+  </script>
+</body>
+</html>
